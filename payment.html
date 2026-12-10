@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartDine | Checkout</title>
+<link rel="icon" type="image/png" href="logo of smart dine.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6fa;
+    color: #252525;
+}
+
+header {
+    background: #17252a;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffb347;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #777;
+}
+
+.checkout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.section h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 17px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.payment-option:hover {
+    border-color: #ff9f43;
+    background: #fffaf3;
+}
+
+.payment-option input {
+    width: auto;
+    margin: 0;
+    accent-color: #ff9f43;
+}
+
+.payment-option strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.payment-option small {
+    color: #777;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 16px 0;
+    color: #555;
+}
+
+.total {
+    border-top: 1px solid #ddd;
+    padding-top: 18px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #17252a;
+}
+
+.note {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #ff9f43;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e8892e;
+}
+
+#confirmation {
+    display: none;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+#confirmation h2 {
+    color: #219653;
+    margin-bottom: 12px;
+}
+
+footer {
+    background: #17252a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+@media(max-width: 750px) {
+    .checkout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .heading h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SmartDine</div>
+    <a href="carts.html">← Back to Cart</a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Checkout</h1>
+        <p>Complete your details and choose your preferred payment method.</p>
+    </div>
+
+    <div class="checkout" id="checkout">
+
+        <div>
+
+            <div class="section">
+                <h2>Customer Details</h2>
+
+                <form id="checkoutForm">
+
+                    <label>Full Name</label>
+                    <input type="text" id="customerName"
+                    placeholder="Enter your full name" required>
+
+                <label>Table Number</label>
+                <input type="number" id="tableNumber"
+                placeholder="Enter your table number"
+                min="1" step="1" required>
+
+                    <h2>Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                        value="Cash at Restaurant" required>
+                        <span>
+                            <strong>💵 Cash at Restaurant</strong>
+                            <small>Pay your bill at the counter or to the staff.</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                        value="Debit/Credit Card">
+                        <span>
+                            <strong>💳 Debit / Credit Card</strong>
+                            <small>Pay using your card at the restaurant.</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                        value="JazzCash / Easypaisa / Bank Transfer">
+                        <span>
+                            <strong>📱 Online Payment</strong>
+                            <small>JazzCash, Easypaisa or Bank Transfer.</small>
+                        </span>
+                    </label>
+
+                    <p class="note">
+                        Online payment is currently a demonstration option.
+                        Actual transactions will be enabled after gateway integration.
+                    </p>
+
+                    <button type="submit">Place Order</button>
+
+                </form>
+            </div>
+
+        </div>
+
+        <div>
+            <div class="section">
+                <h2>Order Summary</h2>
+
+                <div id="cartItems"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">Rs. 0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Service Charges</span>
+                   <span id="service">Rs. 0</span>
+                </div>
+
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total">Rs. 0</span>
+                </div>
+
+                <p class="note">
+                    Your final bill will be calculated from the items
+                    in your cart once we connect both pages.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="confirmation">
+        <h2>✓ Order Placed Successfully!</h2>
+        <p>Thank you for choosing SmartDine.</p>
+        <br>
+        <p>Your Order ID:</p>
+        <h3 id="orderId"></h3>
+        <br>
+        <p id="orderDetails"></p>
+        <p class="note">
+    Your order has been successfully saved. Our staff will process it shortly.
+</p>
+        <button onclick="location.href='index.html'">
+            Back to Home
+        </button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 SmartDine | Smart Restaurant Ordering System</p>
+</footer>
+
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+    collection,
+    addDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// Get cart items
+let cart = JSON.parse(localStorage.getItem("smartDineCart")) || [];
+
+let subtotal = 0;
+let service = 0;
+let total = 0;
+
+// Calculate bill
+function updateSummary() {
+
+    subtotal = 0;
+
+    const container = document.getElementById("cartItems");
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty!</p>";
+    }
+
+    cart.forEach(item => {
+
+        let itemTotal = Number(item.price) * Number(item.quantity);
+
+        subtotal += itemTotal;
+
+        const itemElement = document.createElement("p");
+        itemElement.textContent =
+            item.name + " x " + item.quantity + " - Rs. " + itemTotal;
+
+        container.appendChild(itemElement);
+
+    });
+
+    service = subtotal > 0 ? Math.round(subtotal * 0.05) : 0;
+    total = subtotal + service;
+
+    document.getElementById("subtotal").textContent = "Rs. " + subtotal;
+    document.getElementById("service").textContent = "Rs. " + service;
+    document.getElementById("total").textContent = "Rs. " + total;
+}
+
+updateSummary();
+
+
+// Place order and save to Firebase
+const form = document.getElementById("checkoutForm");
+
+const tableInput = document.getElementById("tableNumber");
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+
+  const table = tableInput.value.trim();
+
+    const payment = document.querySelector(
+        'input[name="payment"]:checked'
+    );
+
+  if (!name || !table || !payment) {
+    alert("Please complete all details and scan your table QR code.");
+    return;
+}
+
+if (!/^[1-9]\d*$/.test(table)) {
+    alert("Please enter a valid table number.");
+    return;
+}
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const orderID = "SD" + Date.now().toString().slice(-7);
+
+    const button = form.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = "Placing Order...";
+
+    try {
+
+        await addDoc(collection(db, "orders"), {
+
+            orderId: orderID,
+            customerName: name,
+            tableNumber: table,
+            paymentMethod: payment.value,
+
+            items: cart,
+
+            subtotal: subtotal,
+            serviceCharge: service,
+            total: total,
+
+            status: "Pending",
+
+            createdAt: serverTimestamp()
+
+        });
+
+        // Show confirmation
+        document.getElementById("orderId").textContent = orderID;
+
+        document.getElementById("orderDetails").textContent =
+            "Customer: " + name +
+            " | Table: " + table +
+            " | Payment: " + payment.value;
+
+        document.getElementById("checkout").style.display = "none";
+
+        document.getElementById("confirmation").style.display = "block";
+
+        // Clear cart after successful order
+        localStorage.removeItem("smartDineCart");
+
+    } catch (error) {
+
+        console.error("Order submission error:", error);
+
+        alert("Unable to place order. Please try again.");
+
+        button.disabled = false;
+        button.textContent = "Place Order";
+
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>

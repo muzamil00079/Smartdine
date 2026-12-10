@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartDine | Digital Menu</title>
+    <link rel="icon" type="image/png" href="logo of smart dine.png">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf9f4;
+            color: #24352b;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: #173c2b;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e8a94b;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a:hover {
+            color: #e8a94b;
+        }
+
+        /* MENU HERO */
+
+        .menu-hero {
+            background: #e9eee5;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .menu-hero h1 {
+            font-size: 42px;
+            color: #173c2b;
+            margin-bottom: 15px;
+        }
+
+        .menu-hero p {
+            color: #68766c;
+            font-size: 16px;
+        }
+
+        /* SEARCH BAR */
+
+        .search-box {
+            margin: 30px auto;
+            max-width: 500px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #d8dfd5;
+            border-radius: 30px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #173c2b;
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0 45px;
+        }
+
+        .categories button {
+            padding: 12px 22px;
+            border: 1px solid #173c2b;
+            background: white;
+            color: #173c2b;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .categories button:hover,
+        .categories button.active {
+            background: #173c2b;
+            color: white;
+        }
+
+        /* FOOD SECTION */
+
+        .food-section {
+            padding: 30px 7% 75px;
+        }
+
+        .food-section h2 {
+            font-size: 30px;
+            margin-bottom: 30px;
+            color: #173c2b;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #0000000c;
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px #173c2b20;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .food-info {
+            padding: 20px;
+        }
+
+        .food-info h3 {
+            color: #173c2b;
+            margin-bottom: 10px;
+        }
+
+        .food-info p {
+            color: #78847b;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .food-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            color: #d78c2e;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            background: #173c2b;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #e8a94b;
+            color: #173c2b;
+        }
+
+        .no-result {
+            display: none;
+            text-align: center;
+            color: #78847b;
+            padding: 30px;
+            grid-column: 1 / -1;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #173c2b;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        footer span {
+            color: #e8a94b;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-hero h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media(max-width: 520px) {
+
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+    <script type="module">
+  import { db } from "./firebase.js";
+
+  console.log("Firebase connected successfully!");
+</script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="logo">
+            Smart<span>Dine.</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="carts.html">Cart 🛒</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MENU HEADING -->
+
+    <section class="menu-hero">
+
+        <h1>Discover Our Menu</h1>
+
+        <p>
+            Fresh ingredients, delicious flavours
+            and something for everyone.
+        </p>
+
+    </section>
+
+
+    <!-- FOOD SEARCH AND CATEGORIES -->
+
+    <section class="food-section">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search your favourite food..."
+                onkeyup="filterFood()"
+            >
+
+        </div>
+
+
+        <div class="categories">
+
+            <button class="active" onclick="filterCategory('all', this)">
+                All
+            </button>
+
+            <button onclick="filterCategory('burger', this)">
+                Burgers
+            </button>
+
+            <button onclick="filterCategory('pizza', this)">
+                Pizza
+            </button>
+
+            <button onclick="filterCategory('pasta', this)">
+                Pasta
+            </button>
+
+            <button onclick="filterCategory('drinks', this)">
+                Drinks
+            </button>
+
+            <button onclick="filterCategory('dessert', this)">
+                Desserts
+            </button>
+
+        </div>
+
+
+        <h2>Our Delicious Food</h2>
+
+
+        <!-- FOOD CARDS -->
+
+        <div class="food-grid" id="foodGrid">
+
+
+            <!-- BURGER 1 -->
+
+            <div class="food-card" data-category="burger">
+
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800">
+
+                <div class="food-info">
+
+                    <h3>Classic Beef Burger</h3>
+
+                    <p>
+                        Juicy beef patty with fresh vegetables
+                        and special sauce.
+                    </p>
+
+                    <div class="food-bottom">
+
+                        <span class="price">Rs. 850</span>
+
+                        <button class="add-btn"
+onclick="addToCart('Classic Beef Burger', 850)">
+Add +
+</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BURGER 2 -->
+
+            <div class="food-card" data-category="burger">
+
+                <img src="https://images.openai.com/static-rsc-4/eMlzL6lIoKklplow9aQAx08z531Q_U5ym5-aoVFarK2Zpk9-oxlrZMQmPpx8CH2nq3cIDiuALfh8Lk076eR9dEyjZ-yyywTqWxWCIokzNjUFH9cNAlmK4VYRLfot_WY5ekZlw-j6ieo5Jb2CSzSqcQrq3W8NUL5cIww3Ex2yfcC3b8EycC6ouZ4dZHrqfllp?purpose=fullsize" alt="Cheese Burger">
+
+                <div class="food-info">
+
+                    <h3>Cheese Burger</h3>
+
+                    <p>
+                        Delicious beef burger with melted
+                        cheese and fresh lettuce.
+                    </p>
+
+                    <div class="food-bottom">
+
+                        <span class="price">Rs. 950</span>
+
+                        <button class="add-btn"
+                    onclick="addToCart('Cheese Burger', 950)">
+                    Add +
+                    </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PIZZA 1 -->
+
+            <div class="food-card" data-category="pizza">
+
+                <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=800">
+
+                <div class="food-info">
+
+                    <h3>Cheese Pizza</h3>
+
+                    <p>
+                        Freshly baked pizza with rich cheese
+                        and delicious toppings.
+                    </p>
+
+                    <div class="food-bottom">
+
+                        <span class="price">Rs. 1,250</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Cheese Pizza', 1250)">
+                            Add +
+                            </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PIZZA 2 -->
+
+            <div class="food-card" data-category="pizza">
+
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800">
+
+                <div class="food-info">
+
+                    <h3>Italian Supreme Pizza</h3>
+
+                    <p>
+                        Special Italian flavours with
+                        fresh vegetables and cheese.
+                    </p>
+
+                    <div class="food-bottom">
+
+                        <span class="price">Rs. 1,450</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Italian Supreme Pizza', 1450)">
+                        Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASTA -->
+
+            <div class="food-card" data-category="pasta">
+
+                <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800">
+
+                <div class="food-info">
+
+                    <h3>Italian Pasta</h3>
+
+                    <p>
+                        Creamy pasta prepared with
+                        fresh ingredients and herbs.
+                    </p>
+
+                    <div class="food-bottom">
+
+                        <span class="price">Rs. 750</span>
+
+                          <button class="add-btn"
+                        onclick="addToCart('Italian Pasta', 750)">
+                        Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DRINKS -->
+
+            <div class="food-card" data-category="drinks">
+
+                <img src="https://images.squarespace-cdn.com/content/v1/5ed13dd3465af021e2c1342b/a5b1e544-ee89-4268-b9af-ab49e9cc7006/IMG_1986+%281%29.jpg" alt="Fresh Lemonade">
+
+                <div class="food-info">
+
+                    <h3>Fresh Lemonade</h3>
+
+                    <p>
+                        Refreshing lemon drink with
+                        a perfect balance of sweetness.
+                    </p>
+
+                    <div class="food-bottom">
+
+                        <span class="price">Rs. 250</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Fresh Lemonade', 250)">
+                        Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESSERT -->
+
+            <div class="food-card" data-category="dessert">
+
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800">
+
+                <div class="food-info">
+
+                    <h3>Chocolate Cake</h3>
+
+                    <p>
+                        Soft chocolate cake with
+                        rich chocolate flavour.
+                    </p>
+
+                    <div class="food-bottom">
+
+                        <span class="price">Rs. 450</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Chocolate Cake', 450)">
+                        Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="no-result" id="noResult">
+                No food items found. Try another search.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>Smart<span>Dine.</span></h2>
+
+        <p>Scan. Order. Enjoy.</p>
+
+        <p>© 2026 SmartDine. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let selectedCategory = "all";
+
+        function filterFood() {
+
+            let search = document
+                .getElementById("searchInput")
+                .value.toLowerCase();
+
+            let cards = document.querySelectorAll(".food-card");
+
+            let count = 0;
+
+            cards.forEach(function(card) {
+
+                let name = card.querySelector("h3")
+                    .textContent.toLowerCase();
+
+                let category = card.dataset.category;
+
+                let categoryMatch =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                let searchMatch = name.includes(search);
+
+                if (categoryMatch && searchMatch) {
+                    card.style.display = "block";
+                    count++;
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("noResult")
+                .style.display = count === 0 ? "block" : "none";
+
+        }
+
+
+        function filterCategory(category, button) {
+
+            selectedCategory = category;
+
+            document.querySelectorAll(".categories button")
+                .forEach(function(btn) {
+                    btn.classList.remove("active");
+                });
+
+            button.classList.add("active");
+
+            filterFood();
+
+        }
+
+function addToCart(name, price) {
+
+    // Get existing cart items
+    let cart = JSON.parse(
+        localStorage.getItem("smartDineCart")
+    ) || [];
+
+    // Check if product already exists
+    let existing = cart.find(
+        item => item.name === name
+    );
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1,
+            instructions: ""
+        });
+
+    }
+
+    // Save updated cart
+    localStorage.setItem(
+        "smartDineCart",
+        JSON.stringify(cart)
+    );
+
+    alert(name + " successfully added to cart!");
+
+}
+
+    </script>
+
+</body>
+</html>
